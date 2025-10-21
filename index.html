@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Card - Frontend Wizards Stage 0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="/contact-us.html">contact us</a></li>
+        <li><a href="/about-me.html">About </a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="wrapper">
+    <article data-testid="test-profile-card" class="profile-card">
+      <figure class="avatar">
+        <img
+          src="./image.webp"
+          alt="Profile picture of churchill Nnanna"
+          data-testid="test-user-avatar"
+        />
+      </figure>
+
+        <h2 data-testid="test-user-name">Churchill Nnanna</h2>
+
+      <hr />
+
+      <p data-testid="test-user-bio" class="bio">
+        I'm a Front-End Developer. yes. I derive fun in translating beautiful design to live web applications using react.js and next.js
+      </p>
+
+      <div class="time-box">
+        <span class="time-icon">⏱️</span>
+        <span data-testid="test-user-time" id="user-time"></span>
+      </div>
+
+      <nav aria-label="Social Links">
+        <h3 class="connect-heading">Connect with me</h3>
+        <ul data-testid="test-user-social-links" class="social-links">
+          <li><a href="https://twitter.com/chapters_cc" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-twitter">Twitter</a></li>
+          <li><a href="https://github.com/chapter-codes" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-github">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/Churchillnnanna" target="_blank" rel="noopener noreferrer" data-testid="test-user-social-linkedin">LinkedIn</a></li>
+        </ul>
+      </nav>
+
+      <section class="lists-container">
+        <section class="list-box">
+          <h4>Hobbies</h4>
+          <ul data-testid="test-user-hobbies">
+            <li>Music</li>
+            <li>Rapping</li>
+            <li>Football</li>
+          </ul>
+        </section>
+
+        <section class="list-box">
+          <h4>Dislikes</h4>
+          <ul data-testid="test-user-dislikes">
+            <li>Not believing in yourself</li>
+            <li>Unhappy vibes</li>
+          </ul>
+        </section>
+      </section>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>contact Us </title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./assets/contact.css" />
+  <style>
+    .error { color: red; display: none; }
+    .success { color: green; display: none; }
+  </style>
+</head>
+<body>
+    <header>
+    <nav>
+      <ul>
+        <li><a href="./">Profile</a></li>
+        <li><a href="./about-me.html">About Me </a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section>
+      <h1 class="visually-hidden">About Me - Churchill Nnanna</h1>
+    </section>
+      <figure>
+        <img src="./assets/contact-us.jpg" alt="an image showing contact us text over a ballon which casts it shadow on the base of it.">
+      </figure>
+     <form id="contact-form" novalidate   autocomplete="on">
+        <div>
+          <label for="name">Full Name:</label>
+          <input type="text" 
+            data-testid="test-contact-name" 
+            id="name" 
+            required 
+            aria-describedby="test-contact-error-name" 
+          />
+          <div class="error" id="test-contact-error-name" data-testid="test-contact-error-name">Full name is required.</div>
+        </div>
+        <div>
+          <label for="email">Email:</label>
+          <input type="email" data-testid="test-contact-email" id="email" aria-describedby="test-contact-error-email"required />
+          <div class="error" id="test-contact-error-email" data-testid="test-contact-error-email">Valid email is required.</div>
+        </div>
+        <div>
+          <label for="subject">Subject:</label>
+          <input type="text" data-testid="test-contact-subject" id="subject" aria-describedby="test-contact-error-subject" required />
+          <div class="error" id="test-contact-error-subject" data-testid="test-contact-error-subject">Subject is required.</div>
+        </div>
+        <div>
+          <label for="message" >Message:</label>
+          <textarea data-testid="test-contact-message" id="message" aria-describedby="test-contact-error-message"  required></textarea>
+          <div class="error" id="test-contact-error-message" data-testid="test-contact-error-message">Message is required.</div>
+        </div>
+        <button type="submit" data-testid="test-contact-submit">Submit</button>
+        <div class="success" data-testid="test-contact-success">Your message has been sent successfully!</div>
+    </form>
+  </main>
+ 
+  <script>
+    const form = document.getElementById('contact-form');
+    const fields = ['name', 'email', 'subject', 'message'];
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let isValid = true;
+
+      fields.forEach(field => {
+        const input = document.getElementById(field);
+        const error = document.querySelector(`[data-testid="test-contact-error-${field}"]`);
+        let value = input.value.trim();
+
+        if (!value) {
+          error.textContent = `${field.charAt(0).toUpperCase() + field.slice(1)} is required.`;
+          error.style.display = 'block';
+          isValid = false;
+        } else if (field === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+          error.textContent = 'Please enter a valid email (e.g., name@example.com).';
+          error.style.display = 'block';
+          isValid = false;
+        } else if (field === 'message' && value.length < 10) {
+          error.textContent = 'Message must be at least 10 characters.';
+          error.style.display = 'block';
+          isValid = false;
+        } else {
+          error.style.display = 'none';
+        }
+      });
+
+      const successMsg = document.querySelector('[data-testid="test-contact-success"]');
+      if (isValid) {
+        successMsg.style.display = 'block';
+        form.reset();
+
+        setTimeout(()=> successMsg.style.display = 'none', 3000)
+      } else {
+        successMsg.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
